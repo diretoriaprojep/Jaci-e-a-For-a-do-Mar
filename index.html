@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1a2b">
+  <title>Jaci e a Força do Mar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game" width="960" height="540" aria-label="Jogo Jaci e a Força do Mar"></canvas>
+    <div id="overlay" class="hidden"></div>
+    <div id="topbtns" class="hidden">
+      <button id="btn-pause" title="Pausar (P)">II</button>
+      <button id="btn-sound" title="Som">♪</button>
+    </div>
+  </div>
+
+  <!-- Controles de toque (aparecem só em telas sensíveis ao toque) -->
+  <div id="touch" class="hidden">
+    <div class="tc-left">
+      <button data-act="left" aria-label="Esquerda">◀</button>
+      <button data-act="down" aria-label="Mergulhar" class="sm">▼</button>
+      <button data-act="right" aria-label="Direita">▶</button>
+    </div>
+    <div class="tc-right">
+      <button data-act="interact" class="sm">Agir</button>
+      <button data-act="shield" class="sm">Escudo</button>
+      <button data-act="attack">Jato</button>
+      <button data-act="jump" class="big">Pular</button>
+    </div>
+  </div>
+
+  <div id="rotate">Gire o celular para jogar deitado ↻</div>
+
+  <!-- Ordem de carregamento: utilidades → som → conteúdo → interface → personagens → fases → laço -->
+  <script src="js/util.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/enemies.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

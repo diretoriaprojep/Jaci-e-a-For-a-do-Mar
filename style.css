@@ -1,0 +1,144 @@
+/* =========================================================
+   style.css — layout responsivo, telas e botões de toque
+   --u = 1 pixel do jogo (960 de largura) em pixels reais
+   ========================================================= */
+:root { --u: 1px; --ink: #10202e; --sea: #0288d1; --gold: #ffb300; }
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%; background: #050b14; color: var(--ink);
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#stage {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 960px; height: 540px; overflow: hidden; background: #0b1a2b;
+}
+#game { display: block; width: 100%; height: 100%; }
+.hidden { display: none !important; }
+
+/* ---------- Telas sobrepostas ---------- */
+#overlay {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(4, 14, 26, 0.55); overflow-y: auto; padding: calc(var(--u) * 16);
+  font-size: max(13px, calc(var(--u) * 17));
+}
+.panel {
+  background: #fffdf5; border-radius: calc(var(--u) * 18); padding: calc(var(--u) * 22) calc(var(--u) * 30);
+  max-width: calc(var(--u) * 760); width: 100%; margin: auto;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45); border: 3px solid #4fc3f7;
+  line-height: 1.4; user-select: text; -webkit-user-select: text;
+}
+.panel.wide { max-width: calc(var(--u) * 900); }
+.panel.menu { text-align: center; background: rgba(255, 253, 245, 0.94); max-width: calc(var(--u) * 560); }
+.panel h1, .panel h2, .panel h3 { margin: 0.2em 0 0.4em; }
+.panel h2 { color: #01579b; font-size: 1.45em; }
+.panel h3 { color: #00796b; font-size: 1.05em; }
+.panel p { margin: 0.4em 0; }
+.panel ul { margin: 0.3em 0 0.6em; padding-left: 1.3em; }
+.panel li { margin: 0.2em 0; }
+.logo { font-size: 2.6em; color: #006064; letter-spacing: 0.5px; line-height: 1.05; }
+.logo small { font-size: 0.55em; color: #00897b; }
+.tag { font-style: italic; color: #37474f; font-size: 1.05em; }
+.small { font-size: 0.85em; color: #546e7a; }
+.tip { background: #e8f5e9; border-radius: 10px; padding: 0.5em 0.8em; }
+.badge { display: inline-block; background: #e1f5fe; color: #01579b; border-radius: 999px; padding: 0.15em 0.8em; font-weight: bold; font-size: 0.9em; }
+.lvl-num { color: #00897b; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; font-size: 0.85em; }
+.lvl-name { margin-top: 0 !important; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.4em; }
+.btns { display: flex; gap: 0.6em; justify-content: center; flex-wrap: wrap; margin-top: 0.9em; }
+.btns.col { flex-direction: column; align-items: stretch; max-width: 22em; margin-left: auto; margin-right: auto; }
+.btn {
+  font: inherit; font-weight: bold; cursor: pointer; border: 2px solid #0277bd; color: #01579b;
+  background: #e1f5fe; border-radius: 12px; padding: 0.55em 1.1em; min-height: 44px;
+  transition: transform 0.08s, background 0.15s;
+}
+.btn:hover:not(:disabled) { background: #b3e5fc; }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:focus-visible { outline: 3px solid #ffb300; outline-offset: 2px; }
+.btn.primary { background: #0288d1; color: #fff; border-color: #01579b; }
+.btn.primary:hover:not(:disabled) { background: #0277bd; }
+.btn:disabled { opacity: 0.55; cursor: default; }
+kbd {
+  display: inline-block; background: #263238; color: #fff; border-radius: 5px; padding: 0 0.4em;
+  font-family: inherit; font-size: 0.85em; margin-right: 0.2em; border-bottom: 2px solid #000;
+}
+.keys { list-style: none; padding-left: 0 !important; }
+
+/* ODS 7 (Missão 5) */
+.ods { background: #fff8d6; border-left: 6px solid #fcc30b; border-radius: 8px; padding: 0.35em 0.7em; }
+.ods-box { background: #fff8d6; border: 2px solid #fcc30b; border-radius: 12px; padding: 0.6em 0.9em; margin: 0.6em 0; }
+
+/* Quiz */
+.qhead { font-size: 0.85em; color: #546e7a; margin-bottom: 0.3em; }
+.npc-tag { display: inline-block; background: #fafafa; border: 2px solid #90a4ae; border-radius: 999px; padding: 0 0.6em; font-weight: bold; color: #37474f; margin-right: 0.4em; }
+.npc-tag.ondina { border-color: #ff7043; color: #d84315; }
+.q { color: #10202e !important; }
+.opts { display: flex; flex-direction: column; gap: 0.5em; }
+.opt { text-align: left; background: #fff; }
+.opt.ok { background: #c8e6c9 !important; border-color: #2e7d32; color: #1b5e20; opacity: 1 !important; }
+.opt.bad { background: #ffcdd2 !important; border-color: #c62828; color: #b71c1c; opacity: 1 !important; }
+.ok-t { color: #2e7d32; font-weight: bold; }
+.bad-t { color: #c62828; font-weight: bold; }
+.big-num { font-size: 2.6em; font-weight: bold; color: #0288d1; text-align: center; margin: 0.1em 0 !important; }
+
+/* Loja */
+.coins { font-size: 1.1em; }
+.shop { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8em; }
+.shop-item { background: #fff; border: 2px solid #ffccbc; border-radius: 12px; padding: 0.7em; display: flex; flex-direction: column; }
+.shop-item p { flex: 1; font-size: 0.9em; }
+.shop-item.owned { border-color: #81c784; background: #f1f8e9; }
+
+/* Álbum */
+.album { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7em; }
+.card { background: #fff8e1; border: 2px solid #ffb300; border-radius: 12px; padding: 0.6em 0.8em; font-size: 0.88em; }
+.card h3 { color: #e65100; margin: 0.1em 0 0.3em; }
+.card.locked { background: #eceff1; border-color: #b0bec5; color: #78909c; }
+.card.locked h3 { color: #90a4ae; }
+.card-f { font-size: 0.8em; font-weight: bold; color: #8d6e63; text-transform: uppercase; }
+
+/* Vitória */
+.final { display: grid; grid-template-columns: auto 1fr; gap: 1.2em; align-items: center; }
+.nota { background: linear-gradient(160deg, #0288d1, #26c6da); color: #fff; border-radius: 16px; padding: 0.8em 1.4em; text-align: center; display: flex; flex-direction: column; }
+.nota b { font-size: 2.8em; line-height: 1; }
+.nota em { font-weight: bold; }
+.stats { list-style: none; padding-left: 0 !important; }
+.learn li { margin: 0.25em 0; }
+
+/* ---------- Botões no topo (pausa/som) ---------- */
+#topbtns { position: absolute; right: calc(var(--u) * 10); top: calc(var(--u) * 6); display: flex; gap: calc(var(--u) * 6); }
+#topbtns button {
+  width: max(30px, calc(var(--u) * 36)); height: max(30px, calc(var(--u) * 34)); border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.5); background: rgba(6, 18, 32, 0.7); color: #fff;
+  font: bold max(12px, calc(var(--u) * 15)) "Trebuchet MS", sans-serif; cursor: pointer;
+}
+
+/* ---------- Controles de toque ---------- */
+#touch { position: fixed; inset: auto 0 0 0; height: 0; z-index: 10; pointer-events: none; }
+#touch .tc-left, #touch .tc-right {
+  position: fixed; bottom: max(12px, env(safe-area-inset-bottom)); display: flex; gap: 10px; align-items: flex-end; pointer-events: auto;
+}
+#touch .tc-left { left: max(12px, env(safe-area-inset-left)); }
+#touch .tc-right { right: max(12px, env(safe-area-inset-right)); flex-wrap: wrap; justify-content: flex-end; max-width: 260px; }
+#touch button {
+  width: clamp(58px, 9vw, 84px); height: clamp(58px, 9vw, 84px); border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.75); background: rgba(2, 136, 209, 0.45); color: #fff;
+  font: bold clamp(14px, 2vw, 18px) "Trebuchet MS", sans-serif; touch-action: none;
+  text-shadow: 0 1px 2px #000;
+}
+#touch button.sm { width: clamp(50px, 7.5vw, 70px); height: clamp(50px, 7.5vw, 70px); font-size: clamp(12px, 1.7vw, 15px); background: rgba(0, 121, 107, 0.45); }
+#touch button.big { width: clamp(70px, 11vw, 100px); height: clamp(70px, 11vw, 100px); background: rgba(255, 179, 0, 0.5); }
+#touch button.on { background: rgba(255, 255, 255, 0.6); color: #01579b; }
+
+#rotate { display: none; }
+body.portrait #rotate {
+  display: block; position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 20;
+  background: rgba(255, 179, 0, 0.95); color: #10202e; font-weight: bold; padding: 6px 14px; border-radius: 999px; font-size: 14px;
+}
+
+/* Telas pequenas */
+@media (max-width: 700px), (max-height: 420px) {
+  .cols, .shop, .final { grid-template-columns: 1fr; }
+  .album { grid-template-columns: 1fr 1fr; }
+  .logo { font-size: 2em; }
+}
